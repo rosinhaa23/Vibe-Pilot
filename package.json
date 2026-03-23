@@ -1,0 +1,30 @@
+{
+  "name": "vibepilot",
+  "version": "1.0.0",
+  "description": "VibePilot controls Spotify playlists and playback",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "build:exe": "pkg server.js --targets node18-win-x64 --output dist/VibePilot.exe"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "openai": "^6.32.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "data/**/*"
+    ]
+  }
+}

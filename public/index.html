@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibePilot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">AI</div>
+          <div>
+            <h1>VibePilot</h1>
+            <p>Music Copilot</p>
+          </div>
+        </div>
+        <button id="connectBtn" class="connect-btn">Connect Spotify</button>
+        <div id="status" class="status">Not connected</div>
+        <div class="menu-title">Magic Modes</div>
+        <div class="mode-grid">
+          <button class="mode-btn" data-mode="study">Study</button>
+          <button class="mode-btn" data-mode="workout">Workout</button>
+          <button class="mode-btn" data-mode="party">Party</button>
+          <button class="mode-btn" data-mode="chill">Chill</button>
+        </div>
+        <button id="tasteBtn" class="secondary-btn">Analyze My Taste DNA</button>
+        <button id="weeklyBtn" class="secondary-btn">Build Weekly Drop</button>
+        <div class="quick-box">
+          <p>Try asking:</p>
+          <ul>
+            <li>Create playlist Night Drive</li>
+            <li>Study mode</li>
+            <li>Taste DNA</li>
+            <li>Pause music</li>
+            <li>Add songs to playlist</li>
+          </ul>
+        </div>
+        <div class="quick-box">
+          <p>Discovery</p>
+          <div class="mini-row">
+            <select id="countrySelect">
+              <option value="US">US</option>
+              <option value="GB">UK</option>
+              <option value="BR">BR</option>
+              <option value="PT">PT</option>
+              <option value="ES">ES</option>
+            </select>
+            <select id="moodSelect">
+              <option value="party">party</option>
+              <option value="workout">workout</option>
+              <option value="chill">chill</option>
+              <option value="study">study</option>
+            </select>
+          </div>
+          <button id="trendingBtn" class="secondary-btn compact">Find Trending Playlists</button>
+        </div>
+        <div class="quick-box">
+          <p>Friend Battle</p>
+          <textarea id="friendArtistsInput" rows="3" placeholder="Paste your friend's top artists separated by comma"></textarea>
+          <button id="battleBtn" class="secondary-btn compact">Compare Taste Match</button>
+        </div>
+        <div class="quick-box">
+          <p>Profile</p>
+          <input id="usernameInput" type="text" placeholder="Set your username" />
+          <button id="saveProfileBtn" class="secondary-btn compact">Save Username</button>
+          <button id="inviteBtn" class="secondary-btn compact">Copy Invite Link</button>
+          <div id="inviteStats" class="tiny-text"></div>
+        </div>
+        <div class="quick-box">
+          <p>Leaderboards & History</p>
+          <button id="leaderboardBtn" class="secondary-btn compact">Show Leaderboard</button>
+          <button id="historyBtn" class="secondary-btn compact">Show My History</button>
+        </div>
+        <div class="quick-box">
+          <p>Public Page</p>
+          <a href="/landing" target="_blank" class="secondary-btn compact link-btn">Open Landing Page</a>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <h2>Assistant</h2>
+          <p>Control Spotify with natural language.</p>
+          <div id="playerStatus" class="player-status">No active playback device</div>
+          <div class="chips-row">
+            <button class="chip-btn" data-chip="study mode">Study mode</button>
+            <button class="chip-btn" data-chip="taste dna">Taste DNA</button>
+            <button class="chip-btn" data-chip="create playlist Night Drive">Night Drive</button>
+            <button class="chip-btn" data-chip="pause music">Pause</button>
+          </div>
+        </header>
+        <section id="messages" class="messages"></section>
+        <div id="typingIndicator" class="typing hidden">AI is thinking...</div>
+        <div class="actions-row">
+          <button id="copyBtn" class="ghost-btn">Copy Last Result</button>
+          <button id="cardBtn" class="ghost-btn">Generate Share Card</button>
+          <a id="downloadCardLink" class="ghost-btn hidden" download="taste-dna-card.png">Download Card</a>
+        </div>
+        <form id="chatForm" class="composer">
+          <input
+            id="promptInput"
+            type="text"
+            placeholder="Tell your AI what to do..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <div id="welcomeModal" class="modal hidden">
+      <div class="modal-card">
+        <h3>Welcome to VibePilot</h3>
+        <p>Quick start in 3 steps:</p>
+        <ol>
+          <li>Connect your Spotify account</li>
+          <li>Run Taste DNA once</li>
+          <li>Create your first Magic Mix</li>
+        </ol>
+        <button id="startNowBtn" class="connect-btn">Start</button>
+      </div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

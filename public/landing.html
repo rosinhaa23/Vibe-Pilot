@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibePilot - Download</title>
+    <style>
+      :root {
+        --green: #1db954;
+        --green-2: #1ed760;
+        --bg: #060807;
+        --panel: #101412;
+        --text: #f4fff8;
+        --muted: #9db8a5;
+        --line: #233229;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 10% 0%, #112617 0%, var(--bg) 42%);
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 18px 72px;
+      }
+      .hero {
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(17, 30, 22, 0.8), rgba(11, 14, 12, 0.9));
+        border-radius: 22px;
+        padding: 28px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        color: #07210f;
+        background: var(--green);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 14px 0 8px;
+        font-size: clamp(30px, 5vw, 58px);
+        line-height: 1.05;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 18px;
+        margin: 0;
+      }
+      .cta-row {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn-primary {
+        background: var(--green);
+        color: #04210f;
+      }
+      .btn-primary:hover { background: var(--green-2); }
+      .btn-dark {
+        background: #141a16;
+        color: var(--text);
+        border-color: var(--line);
+      }
+      .section {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        background: #0d110f;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 12px;
+      }
+      .card b { display: block; margin-bottom: 5px; }
+      .small { color: var(--muted); font-size: 13px; }
+      .signup {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 10px;
+      }
+      input {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #0a110c;
+        color: var(--text);
+        padding: 11px;
+      }
+      .stats { margin-top: 10px; color: #cde8d6; font-size: 14px; }
+      @media (max-width: 900px) {
+        .grid { grid-template-columns: 1fr; }
+        .signup { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero">
+        <span class="badge">FINAL RELEASE</span>
+        <h1>VibePilot</h1>
+        <p class="subtitle">One final app. Download the EXE and launch instantly, or download the full source package.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/download/exe">Download Windows EXE</a>
+          <a class="btn btn-dark" href="/download/source">Download Full Source</a>
+          <a class="btn btn-dark" href="/">Open Web App</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid">
+          <div class="card"><b>Magic Mix</b><span class="small">Study, workout, party, chill in one click.</span></div>
+          <div class="card"><b>Taste DNA</b><span class="small">Analyze music profile with share card.</span></div>
+          <div class="card"><b>Growth Features</b><span class="small">Referral links, leaderboard, profile history.</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 style="margin-top:0;">Join Updates</h3>
+        <p class="small" id="refLabel"></p>
+        <div class="signup">
+          <input id="nameInput" placeholder="Your name" />
+          <input id="emailInput" placeholder="Your email" />
+          <button id="joinBtn" class="btn btn-primary">Join Waitlist</button>
+        </div>
+        <div class="stats" id="statsText"></div>
+      </section>
+    </div>
+
+    <script>
+      const query = new URLSearchParams(window.location.search);
+      const ref = query.get("ref") || "";
+      const refLabel = document.getElementById("refLabel");
+      const statsText = document.getElementById("statsText");
+      const joinBtn = document.getElementById("joinBtn");
+      const nameInput = document.getElementById("nameInput");
+      const emailInput = document.getElementById("emailInput");
+
+      if (ref) refLabel.textContent = `Invite applied: ${ref}`;
+
+      async function loadStats() {
+        try {
+          const response = await fetch("/api/admin/stats");
+          const data = await response.json();
+          statsText.textContent = `${data.totalUsers} users • ${data.totalLeads} waitlist signups • ${data.totalBattles} taste battles`;
+        } catch (_e) {}
+      }
+
+      joinBtn.addEventListener("click", async () => {
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        if (!name || !email.includes("@")) {
+          alert("Please enter valid name and email.");
+          return;
+        }
+        try {
+          const response = await fetch("/api/landing/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, referralCode: ref || null }),
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Signup failed.");
+          alert(data.message || "Joined.");
+          nameInput.value = "";
+          emailInput.value = "";
+          loadStats();
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+
+      loadStats();
+    </script>
+  </body>
+</html>
